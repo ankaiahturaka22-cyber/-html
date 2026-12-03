@@ -1,0 +1,207 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+  margin: 0;
+}
+
+header {
+  background-color: #14365c;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1, header p {
+  margin: 5px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 16px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card, .box {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card {
+  flex: 1;
+  min-width: 150px;
+  text-align: center;
+  border-top: 4px solid #1d70b8;
+}
+
+.card h3 {
+  font-size: 30px;
+  margin: 10px 0 0;
+  color: #14365c;
+}
+
+.box {
+  padding: 20px;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+h2 {
+  margin-top: 0;
+  color: #14365c;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  align-items: end;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background-color: #1d70b8;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #14365c;
+  color: white;
+}
+
+td button {
+  background-color: #c0392b;
+  padding: 6px 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+header button {
+  margin-top: 10px;
+}
+
+#search {
+  margin-bottom: 12px;
+}
+
+.tag {
+  padding: 10px;
+  border-radius: 5px;
+  color: white;
+}
+
+.free {
+  background-color: #2e7d32;
+}
+
+.booked {
+  background-color: #c0392b;
+}
+
+nav {
+  background-color: #1d70b8;
+  text-align: center;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+}
+
+.clear {
+  background-color: #c0392b;
+  margin-top: 15px;
+}
+
+.place {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-left: 4px solid #1d70b8;
+  border-radius: 6px;
+}
+
+.place h3 {
+  margin-top: 0;
+}
+
+#category {
+  margin-bottom: 12px;
+}
+
+td button[onclick^="chooseBook"] {
+  background-color: #2e7d32;
+}
+
+/* Opening page */
+.hero {
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-size: 40px;
+}
+
+.start {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background-color: white;
+  color: #14365c;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 25px;
+}
+
+.start:hover {
+  background-color: #dbeafe;
+}

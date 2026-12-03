@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Booking System</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+  margin: 0;
+}
+
+header {
+  background-color: #14365c;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1, header p {
+  margin: 5px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 16px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card, .box {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card {
+  flex: 1;
+  min-width: 150px;
+  text-align: center;
+  border-top: 4px solid #1d70b8;
+}
+
+.card h3 {
+  font-size: 30px;
+  margin: 10px 0 0;
+  color: #14365c;
+}
+
+.box {
+  padding: 20px;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+h2 {
+  margin-top: 0;
+  color: #14365c;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  align-items: end;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background-color: #1d70b8;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #14365c;
+  color: white;
+}
+
+td button {
+  background-color: #c0392b;
+  padding: 6px 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+header button {
+  margin-top: 10px;
+}
+
+#search {
+  margin-bottom: 12px;
+}
+
+.tag {
+  padding: 10px;
+  border-radius: 5px;
+  color: white;
+}
+
+.free {
+  background-color: #2e7d32;
+}
+
+.booked {
+  background-color: #c0392b;
+}
+
+nav {
+  background-color: #1d70b8;
+  text-align: center;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+}
+
+.clear {
+  background-color: #c0392b;
+  margin-top: 15px;
+}
+
+.place {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-left: 4px solid #1d70b8;
+  border-radius: 6px;
+}
+
+.place h3 {
+  margin-top: 0;
+}
+
+#category {
+  margin-bottom: 12px;
+}
+
+td button[onclick^="chooseBook"] {
+  background-color: #2e7d32;
+}
+
+/* Opening page */
+.hero {
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-size: 40px;
+}
+
+.start {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background-color: white;
+  color: #14365c;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 25px;
+}
+
+.start:hover {
+  background-color: #dbeafe;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- PAGE 1: Welcome -->
+<div id="welcomePage">
+  <header class="hero">
+    <h1>Welcome, Students!</h1>
+    <p>City College Library - Seat &amp; Resource Booking System</p>
+    <!-- A link that is styled to look like a button -->
+    <a href="#" class="start" onclick="showPage('mainPage'); return false;">Get Started</a>
+  </header>
+
+  <main>
+    <div class="cards">
+      <div class="place">
+        <h3>Book a Seat</h3>
+        <p>Reserve your study seat for a date and time.</p>
+      </div>
+      <div class="place">
+        <h3>Reserve Books</h3>
+        <p>Find books by category and reserve them.</p>
+      </div>
+      <div class="place">
+        <h3>Use Resources</h3>
+        <p>Book a computer, study room or projector.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>Library Booking System | College Assignment</footer>
+</div>
+
+<!-- PAGE 2: Main booking page -->
+<div id="mainPage" hidden>
+  <header>
+    <h1>City College Library</h1>
+    <p>Seat &amp; Resource Booking System</p>
+    <button onclick="goHome()">Home</button>
+  </header>
+
+  <nav>
+    <a href="#booking">New Booking</a>
+    <a href="#places">Places</a>
+    <a href="#books">Books</a>
+    <a href="#records">Records</a>
+    <a href="#rules">Rules</a>
+  </nav>
+
+  <main>
+    <div class="cards">
+      <div class="card"><h3 id="total">0</h3><p>Total Bookings</p></div>
+      <div class="card"><h3 id="seats">0</h3><p>Seat Bookings</p></div>
+      <div class="card"><h3 id="resources">0</h3><p>Resource Bookings</p></div>
+      <div class="card"><h3 id="today">0</h3><p>Today's Bookings</p></div>
+    </div>
+
+    <section class="box" id="booking">
+      <h2>New Booking</h2>
+      <form id="form">
+        <div>
+          <label for="name">Student Name</label>
+          <input type="text" id="name" placeholder="Enter full name" required>
+        </div>
+        <div>
+          <label for="studentId">Student ID</label>
+          <input type="text" id="studentId" placeholder="Enter student ID" required>
+        </div>
+        <div>
+          <label for="item">Seat or Resource</label>
+          <select id="item">
+            <option>Seat 1</option>
+            <option>Seat 2</option>
+            <option>Seat 3</option>
+            <option>Seat 4</option>
+            <option>Seat 5</option>
+            <option>Computer</option>
+            <option>Study Room</option>
+            <option>Projector</option>
+            <optgroup label="Books">
+              <option>Book: Python Basics</option>
+              <option>Book: Web Design</option>
+              <option>Book: Algebra</option>
+              <option>Book: Statistics</option>
+              <option>Book: Physics</option>
+              <option>Book: Chemistry</option>
+              <option>Book: English Poetry</option>
+              <option>Book: Short Stories</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div>
+          <label for="time">Time Slot</label>
+          <select id="time">
+            <option>9 AM - 11 AM</option>
+            <option>11 AM - 1 PM</option>
+            <option>2 PM - 4 PM</option>
+            <option>4 PM - 6 PM</option>
+          </select>
+        </div>
+        <button type="submit">Confirm Booking</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section class="box">
+      <h2>Availability</h2>
+      <p>Choose a date and time slot above. Green is free, red is booked.</p>
+      <div id="availability" class="cards"></div>
+    </section>
+
+    <section class="box" id="places">
+      <h2>Library Places</h2>
+      <div class="cards">
+        <div class="place">
+          <h3>Reading Hall</h3>
+          <b>Ground Floor</b>
+          <p>Quiet area for reading and study.</p>
+        </div>
+        <div class="place">
+          <h3>Computer Lab</h3>
+          <b>First Floor</b>
+          <p>Computers with internet access.</p>
+        </div>
+        <div class="place">
+          <h3>Study Room</h3>
+          <b>First Floor</b>
+          <p>Room for group discussion.</p>
+        </div>
+        <div class="place">
+          <h3>Book Section</h3>
+          <b>Second Floor</b>
+          <p>Shelves arranged by category.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="box" id="books">
+      <h2>Books by Category</h2>
+      <label for="category">Choose Category</label>
+      <select id="category" onchange="filterBooks()">
+        <option>All</option>
+        <option>Computer Science</option>
+        <option>Mathematics</option>
+        <option>Science</option>
+        <option>Literature</option>
+      </select>
+      <table>
+        <tr>
+          <th>Book</th>
+          <th>Category</th>
+          <th>Action</th>
+        </tr>
+          <tr class="book" data-category="Computer Science">
+            <td>Python Basics</td>
+            <td>Computer Science</td>
+            <td><button onclick="chooseBook('Book: Python Basics')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Computer Science">
+            <td>Web Design</td>
+            <td>Computer Science</td>
+            <td><button onclick="chooseBook('Book: Web Design')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Mathematics">
+            <td>Algebra</td>
+            <td>Mathematics</td>
+            <td><button onclick="chooseBook('Book: Algebra')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Mathematics">
+            <td>Statistics</td>
+            <td>Mathematics</td>
+            <td><button onclick="chooseBook('Book: Statistics')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Science">
+            <td>Physics</td>
+            <td>Science</td>
+            <td><button onclick="chooseBook('Book: Physics')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Science">
+            <td>Chemistry</td>
+            <td>Science</td>
+            <td><button onclick="chooseBook('Book: Chemistry')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Literature">
+            <td>English Poetry</td>
+            <td>Literature</td>
+            <td><button onclick="chooseBook('Book: English Poetry')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Literature">
+            <td>Short Stories</td>
+            <td>Literature</td>
+            <td><button onclick="chooseBook('Book: Short Stories')">Reserve</button></td>
+          </tr>
+      </table>
+    </section>
+
+    <section class="box" id="records">
+      <h2>Booking Records</h2>
+      <input type="text" id="search" placeholder="Search by name, ID or item">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Student ID</th>
+            <th>Item</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+      <button class="clear" onclick="clearAll()">Clear All</button>
+    </section>
+    <section class="box" id="rules">
+      <h2>Library Rules</h2>
+      <ul>
+        <li>Library hours: 9 AM to 6 PM.</li>
+        <li>Carry your student ID card.</li>
+        <li>Keep silence inside the library.</li>
+        <li>Cancel your booking if you cannot come.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Library Booking System | College Assignment</footer>
+</div>
+
+<script>
+// Show one page and hide the other one
+function showPage(pageId) {
+  document.getElementById("welcomePage").hidden = true;
+  document.getElementById("mainPage").hidden = true;
+  document.getElementById(pageId).hidden = false;
+  window.scrollTo(0, 0);
+}
+
+// ----- Booking -----
+// Load saved bookings, or start with an empty list
+var bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+// Do not allow past dates
+var now = new Date();
+now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+document.getElementById("date").min = now.toISOString().slice(0, 10);
+
+// Runs when the form is submitted
+document.getElementById("form").onsubmit = function (event) {
+  event.preventDefault(); // stop the page from reloading
+
+  var booking = {
+    name: document.getElementById("name").value.trim(),
+    studentId: document.getElementById("studentId").value.trim(),
+    item: document.getElementById("item").value,
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value
+  };
+
+  if (booking.name === "" || booking.studentId === "") {
+    showMessage("Please enter your name and student ID.", "red");
+    return;
+  }
+
+  // Check if the same item is already booked
+  for (var i = 0; i < bookings.length; i++) {
+    if (bookings[i].item === booking.item && bookings[i].date === booking.date && bookings[i].time === booking.time) {
+      showMessage("Sorry, " + booking.item + " is already booked for this time.", "red");
+      return;
+    }
+  }
+
+  bookings.push(booking);
+  saveAndShow();
+  showMessage("Booking confirmed!", "green");
+  this.reset();
+  showAvailability();
+};
+
+// Show a message below the form
+function showMessage(text, color) {
+  var message = document.getElementById("message");
+  message.textContent = text;
+  message.style.color = color;
+}
+
+// Save bookings, then update the table and cards
+function saveAndShow() {
+  localStorage.setItem("bookings", JSON.stringify(bookings));
+
+  var list = document.getElementById("list");
+  list.innerHTML = "";
+  var seatCount = 0;
+
+  for (var i = 0; i < bookings.length; i++) {
+    var b = bookings[i];
+    var row = list.insertRow();
+    row.insertCell().textContent = b.name;
+    row.insertCell().textContent = b.studentId;
+    row.insertCell().textContent = b.item;
+    row.insertCell().textContent = b.date;
+    row.insertCell().textContent = b.time;
+    row.insertCell().innerHTML = '<button onclick="cancelBooking(' + i + ')">Cancel</button>';
+
+    if (b.item.startsWith("Seat")) {
+      seatCount++;
+    }
+  }
+
+  if (bookings.length === 0) {
+    list.innerHTML = '<tr><td colspan="6">No bookings yet.</td></tr>';
+  }
+
+  document.getElementById("total").textContent = bookings.length;
+  document.getElementById("seats").textContent = seatCount;
+  document.getElementById("resources").textContent = bookings.length - seatCount;
+
+  showAvailability();
+  searchBookings();
+  countToday();
+}
+
+// Count the bookings made for today's date
+function countToday() {
+  var todayDate = document.getElementById("date").min;
+  var count = 0;
+
+  for (var i = 0; i < bookings.length; i++) {
+    if (bookings[i].date === todayDate) {
+      count++;
+    }
+  }
+
+  document.getElementById("today").textContent = count;
+}
+
+// Delete every booking after asking the user
+function clearAll() {
+  if (confirm("Delete all bookings?")) {
+    bookings = [];
+    saveAndShow();
+    showMessage("All bookings deleted.", "green");
+  }
+}
+
+
+
+// Show which items are free for the chosen date and time
+function showAvailability() {
+  var date = document.getElementById("date").value;
+  var time = document.getElementById("time").value;
+  var options = document.getElementById("item").options;
+  var area = document.getElementById("availability");
+  area.innerHTML = "";
+
+  if (date === "") {
+    area.textContent = "No date selected.";
+    return;
+  }
+
+  for (var i = 0; i < options.length; i++) {
+    var item = options[i].value;
+    var booked = bookings.some(function (b) {
+      return b.item === item && b.date === date && b.time === time;
+    });
+    var tag = document.createElement("span");
+    tag.className = booked ? "tag booked" : "tag free";
+    tag.textContent = item + (booked ? " - Booked" : " - Free");
+    area.appendChild(tag);
+  }
+}
+
+// Hide the rows that do not match the search text
+function searchBookings() {
+  var text = document.getElementById("search").value.toLowerCase();
+  var rows = document.getElementById("list").rows;
+
+  for (var i = 0; i < rows.length; i++) {
+    var match = rows[i].textContent.toLowerCase().includes(text);
+    rows[i].style.display = match ? "" : "none";
+  }
+}
+
+function goHome() {
+  showPage("welcomePage");
+}
+
+document.getElementById("date").onchange = showAvailability;
+document.getElementById("time").onchange = showAvailability;
+document.getElementById("search").oninput = searchBookings;
+
+// Remove a booking
+function cancelBooking(index) {
+  if (confirm("Cancel this booking?")) {
+    bookings.splice(index, 1);
+    saveAndShow();
+    showMessage("Booking cancelled.", "green");
+  }
+}
+
+saveAndShow();
+
+// Show only the books of the chosen category
+function filterBooks() {
+  var category = document.getElementById("category").value;
+  var books = document.getElementsByClassName("book");
+
+  for (var i = 0; i < books.length; i++) {
+    if (category === "All" || books[i].getAttribute("data-category") === category) {
+      books[i].style.display = "";
+    } else {
+      books[i].style.display = "none";
+    }
+  }
+}
+
+// Put the chosen book in the booking form and go to the form
+function chooseBook(book) {
+  document.getElementById("item").value = book;
+  document.getElementById("booking").scrollIntoView();
+  showMessage(book + " selected. Fill the form and confirm.", "green");
+}
+</script>
+</body>
+</html>
