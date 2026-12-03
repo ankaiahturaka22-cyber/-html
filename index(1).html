@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Booking System</title>
+  <link rel="stylesheet" href="style(1).css">
+</head>
+<body>
+
+<!-- PAGE 1: Welcome -->
+<div id="welcomePage">
+  <header class="hero">
+    <h1>Welcome, Students!</h1>
+    <p>City College Library - Seat &amp; Resource Booking System</p>
+    <!-- A link that is styled to look like a button -->
+    <a href="#" class="start" onclick="showPage('mainPage'); return false;">Get Started</a>
+  </header>
+
+  <main>
+    <div class="cards">
+      <div class="place">
+        <h3>Book a Seat</h3>
+        <p>Reserve your study seat for a date and time.</p>
+      </div>
+      <div class="place">
+        <h3>Reserve Books</h3>
+        <p>Find books by category and reserve them.</p>
+      </div>
+      <div class="place">
+        <h3>Use Resources</h3>
+        <p>Book a computer, study room or projector.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>Library Booking System | College Assignment</footer>
+</div>
+
+<!-- PAGE 2: Main booking page -->
+<div id="mainPage" hidden>
+  <header>
+    <h1>City College Library</h1>
+    <p>Seat &amp; Resource Booking System</p>
+    <button onclick="goHome()">Home</button>
+  </header>
+
+  <nav>
+    <a href="#booking">New Booking</a>
+    <a href="#places">Places</a>
+    <a href="#books">Books</a>
+    <a href="#records">Records</a>
+    <a href="#rules">Rules</a>
+  </nav>
+
+  <main>
+    <div class="cards">
+      <div class="card"><h3 id="total">0</h3><p>Total Bookings</p></div>
+      <div class="card"><h3 id="seats">0</h3><p>Seat Bookings</p></div>
+      <div class="card"><h3 id="resources">0</h3><p>Resource Bookings</p></div>
+      <div class="card"><h3 id="today">0</h3><p>Today's Bookings</p></div>
+    </div>
+
+    <section class="box" id="booking">
+      <h2>New Booking</h2>
+      <form id="form">
+        <div>
+          <label for="name">Student Name</label>
+          <input type="text" id="name" placeholder="Enter full name" required>
+        </div>
+        <div>
+          <label for="studentId">Student ID</label>
+          <input type="text" id="studentId" placeholder="Enter student ID" required>
+        </div>
+        <div>
+          <label for="item">Seat or Resource</label>
+          <select id="item">
+            <option>Seat 1</option>
+            <option>Seat 2</option>
+            <option>Seat 3</option>
+            <option>Seat 4</option>
+            <option>Seat 5</option>
+            <option>Computer</option>
+            <option>Study Room</option>
+            <option>Projector</option>
+            <optgroup label="Books">
+              <option>Book: Python Basics</option>
+              <option>Book: Web Design</option>
+              <option>Book: Algebra</option>
+              <option>Book: Statistics</option>
+              <option>Book: Physics</option>
+              <option>Book: Chemistry</option>
+              <option>Book: English Poetry</option>
+              <option>Book: Short Stories</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div>
+          <label for="time">Time Slot</label>
+          <select id="time">
+            <option>9 AM - 11 AM</option>
+            <option>11 AM - 1 PM</option>
+            <option>2 PM - 4 PM</option>
+            <option>4 PM - 6 PM</option>
+          </select>
+        </div>
+        <button type="submit">Confirm Booking</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section class="box">
+      <h2>Availability</h2>
+      <p>Choose a date and time slot above. Green is free, red is booked.</p>
+      <div id="availability" class="cards"></div>
+    </section>
+
+    <section class="box" id="places">
+      <h2>Library Places</h2>
+      <div class="cards">
+        <div class="place">
+          <h3>Reading Hall</h3>
+          <b>Ground Floor</b>
+          <p>Quiet area for reading and study.</p>
+        </div>
+        <div class="place">
+          <h3>Computer Lab</h3>
+          <b>First Floor</b>
+          <p>Computers with internet access.</p>
+        </div>
+        <div class="place">
+          <h3>Study Room</h3>
+          <b>First Floor</b>
+          <p>Room for group discussion.</p>
+        </div>
+        <div class="place">
+          <h3>Book Section</h3>
+          <b>Second Floor</b>
+          <p>Shelves arranged by category.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="box" id="books">
+      <h2>Books by Category</h2>
+      <label for="category">Choose Category</label>
+      <select id="category" onchange="filterBooks()">
+        <option>All</option>
+        <option>Computer Science</option>
+        <option>Mathematics</option>
+        <option>Science</option>
+        <option>Literature</option>
+      </select>
+      <table>
+        <tr>
+          <th>Book</th>
+          <th>Category</th>
+          <th>Action</th>
+        </tr>
+          <tr class="book" data-category="Computer Science">
+            <td>Python Basics</td>
+            <td>Computer Science</td>
+            <td><button onclick="chooseBook('Book: Python Basics')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Computer Science">
+            <td>Web Design</td>
+            <td>Computer Science</td>
+            <td><button onclick="chooseBook('Book: Web Design')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Mathematics">
+            <td>Algebra</td>
+            <td>Mathematics</td>
+            <td><button onclick="chooseBook('Book: Algebra')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Mathematics">
+            <td>Statistics</td>
+            <td>Mathematics</td>
+            <td><button onclick="chooseBook('Book: Statistics')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Science">
+            <td>Physics</td>
+            <td>Science</td>
+            <td><button onclick="chooseBook('Book: Physics')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Science">
+            <td>Chemistry</td>
+            <td>Science</td>
+            <td><button onclick="chooseBook('Book: Chemistry')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Literature">
+            <td>English Poetry</td>
+            <td>Literature</td>
+            <td><button onclick="chooseBook('Book: English Poetry')">Reserve</button></td>
+          </tr>
+          <tr class="book" data-category="Literature">
+            <td>Short Stories</td>
+            <td>Literature</td>
+            <td><button onclick="chooseBook('Book: Short Stories')">Reserve</button></td>
+          </tr>
+      </table>
+    </section>
+
+    <section class="box" id="records">
+      <h2>Booking Records</h2>
+      <input type="text" id="search" placeholder="Search by name, ID or item">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Student ID</th>
+            <th>Item</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+      <button class="clear" onclick="clearAll()">Clear All</button>
+    </section>
+    <section class="box" id="rules">
+      <h2>Library Rules</h2>
+      <ul>
+        <li>Library hours: 9 AM to 6 PM.</li>
+        <li>Carry your student ID card.</li>
+        <li>Keep silence inside the library.</li>
+        <li>Cancel your booking if you cannot come.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Library Booking System | College Assignment</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
